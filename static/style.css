@@ -1,0 +1,43 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+.light-mode {
+  background: #f9f9f9;
+  color: #222;
+}
+
+.dark-mode {
+  background: #121212;
+  color: #eee;
+}
+
+.chat-message {
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 8px;
+}
+
+.user {
+  background: #0078d7;
+  color: white;
+  text-align: right;
+}
+
+.assistant {
+  background: #444;
+  color: white;
+  text-align: left;
+}
+
+.toggle-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: #0078d7;
+  color: white;
+}
