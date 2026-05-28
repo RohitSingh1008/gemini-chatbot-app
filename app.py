@@ -14,11 +14,7 @@ with open("static/script.js") as f:
 st.title("🤖 Gemini Chatbot")
 
 # --- API Key Setup ---
-# Option 1: Directly (Quick Test)
-# genai.configure(api_key="AIzaSyD2PRFjUSDXM5u67-zI31-PiIjjuNQp4Yc")
-
-# Option 2: Secure (Recommended for GitHub/Streamlit Cloud)
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY")  # Streamlit Secrets में डालो
 if api_key:
     genai.configure(api_key=api_key)
 
@@ -39,11 +35,15 @@ if api_key:
         st.chat_message("user").write(user_input)
 
         with st.spinner("Thinking..."):
-            # ✅ Use correct model name
-            # Try "gemini-1.5-pro" first, if error then switch to "gemini-1.5-flash"
-            model = genai.GenerativeModel("gemini-1.5-pro")
-            response = model.generate_content(user_input)
-            reply = response.text
+            # ✅ Model name check
+            try:
+                model = genai.GenerativeModel("gemini-1.5-pro")  # पहले pro try करो
+                response = model.generate_content(user_input)
+                reply = response.text
+            except Exception:
+                model = genai.GenerativeModel("gemini-1.5-flash")  # fallback
+                response = model.generate_content(user_input)
+                reply = response.text
 
         st.session_state["messages"].append({"role": "assistant", "content": reply})
         st.chat_message("assistant").write(reply)
